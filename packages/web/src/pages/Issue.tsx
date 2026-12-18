@@ -7,6 +7,7 @@ import { dayTime } from '../ui/format.ts';
 import { ArrowLeft, Check, Close, Shield, Share } from '../ui/icons.tsx';
 import { Shimmer } from '../ui/Skeleton.tsx';
 import { DocMeta, Missing, OriginError, StaleBanner } from '../ui/States.tsx';
+import { Publisher } from '../ui/Publisher.tsx';
 
 export function Issue({ id }: { id: string }) {
   const q = useIssue(id);
@@ -62,7 +63,9 @@ function IssueView({ body, asOf, version }: { body: IssueBody; asOf: string; ver
               <span className="check-badge">
                 <Check size={14} /> Verbatim in source
               </span>
-              <span className="tiny muted">{body.source.publisher}</span>
+              <span className="tiny muted">
+                <Publisher name={body.source.publisher} />
+              </span>
             </footer>
           </blockquote>
           <div className="issue-actions">
@@ -85,7 +88,9 @@ function IssueView({ body, asOf, version }: { body: IssueBody; asOf: string; ver
             <h2 className="title">Source</h2>
             <span className="muted small">{dayTime(body.source.publishedAt)}</span>
           </div>
-          <span className="label">{body.source.publisher}</span>
+          <span className="label">
+            <Publisher name={body.source.publisher} />
+          </span>
           <h3 className="source-headline">{body.source.headline}</h3>
           <p className="source-body">
             {at >= 0 ? (

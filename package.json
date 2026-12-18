@@ -10,7 +10,7 @@
     "api": "pnpm --filter @pulse/api start",
     "dev": "pnpm seed && pnpm --parallel --filter @pulse/api --filter @pulse/web dev",
     "export:static": "pnpm --filter @pulse/api export:static",
-    "build:static": "pnpm export:static && pnpm --filter @pulse/web build:static",
+    "build:static": "pnpm seed && pnpm export:static && pnpm --filter @pulse/web build:static",
     "capture": "node scripts/capture.mjs"
   },
   "devDependencies": {

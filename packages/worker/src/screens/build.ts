@@ -145,17 +145,24 @@ export async function buildAsset(ctx: BuildContext, id: string): Promise<Built<A
     return { ...newsRef(n), move: before && after ? roundPct((after.p / before.p - 1) * 100) : null };
   });
 
-  const rel = await ctx.db.query<{ asset_id: string; relation: Relation; category_id: string; category_name: string }>(
-    `SELECT m.asset_id, m.relation, m.category_id, c.name AS category_name
+  // A category's relation is to the category's core, so restate it from this asset's side:
+  // SOL is a competitor inside "Ethereum scaling", which makes ARB its competitor, not its peer.
+  const rel = await ctx.db.query<{ asset_id: string; relation: Relation; mine: Relation; category_id: string; category_name: string }>(
+    `SELECT m.asset_id, m.relation, mine.relation AS mine, m.category_id, c.name AS category_name
        FROM category_members mine
        JOIN category_members m ON m.category_id = mine.category_id AND m.asset_id <> mine.asset_id
        JOIN categories c ON c.id = m.category_id
       WHERE mine.asset_id = $1
-      ORDER BY m.category_id, m.position`,
+      ORDER BY (mine.relation = 'same_industry') DESC, m.category_id, m.position`,
     [id],
   );
   const seen = new Set<string>();
-  const relatedRows = rel.rows.filter((r) => !seen.has(r.asset_id) && seen.add(r.asset_id));
+  const relatedRows = rel.rows.flatMap((r) => {
+    const relation = relativeRelation(r.mine, r.relation);
+    if (!relation || seen.has(r.asset_id)) return [];
+    seen.add(r.asset_id);
+    return [{ ...r, relation }];
+  });
   const relQuotes = await quotesFor(ctx, [id, ...relatedRows.map((r) => r.asset_id)]);
   const related = relatedRows.map((r) => {
     const q = relQuotes.get(r.asset_id);
@@ -169,7 +176,7 @@ export async function buildAsset(ctx: BuildContext, id: string): Promise<Built<A
   });
 
   const cats = await ctx.db.query<{ id: string; name: string }>(
-    `SELECT c.id, c.name FROM categories c JOIN category_members m ON m.category_id = c.id WHERE m.asset_id = $1 ORDER BY c.id`,
+    `SELECT c.id, c.name FROM categories c JOIN category_members m ON m.category_id = c.id WHERE m.asset_id = $1 ORDER BY (m.relation = 'same_industry') DESC, c.id`,
     [id],
   );
 
@@ -261,4 +268,11 @@ export async function buildScreen(ctx: BuildContext, key: string): Promise<Built
   if (kind === 'category') return buildCategory(ctx, id!);
   if (kind === 'issue') return buildIssue(ctx, id!);
   throw new Error(`Unknown screen ${key}`);
+}
+
+/** How `other` relates to `self`, given both members' relations to the same category. Null when the pair has no useful link. */
+export function relativeRelation(self: Relation, other: Relation): Relation | null {
+  if (other === 'supplier') return self === 'supplier' ? null : 'supplier';
+  if (self === 'supplier') return null;
+  return self === 'same_industry' && other === 'same_industry' ? 'same_industry' : 'competitor';
 }

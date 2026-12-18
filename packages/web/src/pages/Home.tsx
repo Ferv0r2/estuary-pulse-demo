@@ -8,6 +8,7 @@ import { ArrowRight } from '../ui/icons.tsx';
 import { Shimmer } from '../ui/Skeleton.tsx';
 import { Sparkline } from '../ui/Sparkline.tsx';
 import { DocMeta, Missing, OriginError, StaleBanner } from '../ui/States.tsx';
+import { Publisher } from '../ui/Publisher.tsx';
 
 export function Home() {
   const q = useHome();
@@ -62,8 +63,7 @@ function MoverCard({ mover }: { mover: HomeBody['movers'][number] }) {
       {news ? (
         <div className="mover-news">
           <div className="news-meta tiny">
-            <span className="pub-dot" />
-            {news.publisher} <span className="dot-sep" /> {ago(news.publishedAt)}
+            <Publisher name={news.publisher} /> <span className="dot-sep" /> {ago(news.publishedAt)}
           </div>
           <p className="news-headline">{news.headline}</p>
         </div>

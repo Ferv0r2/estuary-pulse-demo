@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowRight } from '../ui/icons.tsx';
 import { PriceChart, type Marker } from '../ui/PriceChart.tsx';
 import { Shimmer } from '../ui/Skeleton.tsx';
 import { DocMeta, Missing, OriginError, StaleBanner } from '../ui/States.tsx';
+import { Publisher } from '../ui/Publisher.tsx';
 
 export function Asset({ id }: { id: string }) {
   const q = useAsset(id);
@@ -94,7 +95,7 @@ function AssetView({ body, asOf, version }: { body: AssetBody; asOf: string; ver
                   <div className="marker-text">
                     <p className="news-headline">{m.headline}</p>
                     <span className="tiny muted">
-                      {m.publisher} <span className="dot-sep" /> {dayTime(m.at)}
+                      <Publisher name={m.publisher} /> <span className="dot-sep" /> {dayTime(m.at)}
                     </span>
                   </div>
                   <Change value={m.move} size="sm" />
@@ -144,7 +145,7 @@ function AssetView({ body, asOf, version }: { body: AssetBody; asOf: string; ver
               <div className="related-top">
                 <CoinIcon coin={r.coin} size={28} />
                 <span className="sym">{r.coin.symbol}</span>
-                <Change value={r.change24h} size="sm" />
+                {r.change24h === null ? <span className="chip chip-warn chip-sm" title="The price feed has no recent data for this coin">No price</span> : <Change value={r.change24h} size="sm" />}
               </div>
               <span className={`rel-badge rel-${r.relation}`}>{RELATION_LABEL[r.relation]}</span>
               <span className="tiny muted">{r.categoryName}</span>

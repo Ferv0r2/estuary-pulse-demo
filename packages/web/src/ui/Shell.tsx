@@ -60,7 +60,7 @@ export function Footer() {
   return (
     <footer className="footer tiny">
       <span>Demo: fictional news and prices.</span>
-      <span>Estuary, publishers, companies and people in headlines are invented. Coin logos via CoinMarketCap.</span>
+      <span>Estuary, publishers, companies and people in headlines are invented. Coin logos via CoinMarketCap. Publisher marks are AI-generated.</span>
     </footer>
   );
 }
