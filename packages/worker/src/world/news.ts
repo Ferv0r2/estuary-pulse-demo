@@ -298,6 +298,19 @@ export const NEWS: WorldNews[] = [
     body: 'IBC transfers through the Cosmos hub passed 1M in a week for the first time. ATOM staking participation held at 61%.',
     at: 120,
   },
+  // Background coverage: older items that give each asset chart several pins.
+  { id: 'n-sol-halyard', publisher: 'The Hashrate', headline: 'Halyard Labs ships a fee-market patch for its SOL validator client', body: 'Halyard Labs shipped a patch to its SOL validator client that changes how priority fees are ordered. Validators holding 18% of stake upgraded within a day.', at: 40, impact: [{ asset: 'sol', pct: 1.6 }] },
+  { id: 'n-sol-brightline', publisher: 'Blockfront Daily', headline: 'Exchange Brightline pauses SOL withdrawals for wallet maintenance', body: 'Brightline paused SOL withdrawals for two hours while it rotated hot wallet keys. Deposits and trading on the exchange continued.', at: 96, impact: [{ asset: 'sol', pct: -2.2 }] },
+  { id: 'n-sol-volume', publisher: 'Slipstream Research', headline: 'SOL spot volume on on-chain exchanges tops $2B for the week', body: 'Weekly SOL spot volume on on-chain exchanges passed $2B, led by two new liquidity venues.', at: 134, impact: [{ asset: 'sol', pct: 1.4 }] },
+  { id: 'n-arb-grants', publisher: 'Chain Courier', headline: 'ARB grants program funds 24 wallet and game teams', body: 'The ARB grants program approved funding for 24 teams building wallet and game apps on the chain.', at: 60, impact: [{ asset: 'arb', pct: 1.2 }] },
+  { id: 'n-arb-batches', publisher: 'Gwei Gazette', headline: 'ARB rollup fees fall after a batch compression upgrade', body: 'Median ARB rollup fees fell by a third after a batch compression upgrade reached the chain.', at: 112, impact: [{ asset: 'arb', pct: 1.0 }] },
+  { id: 'n-link-tessaly', publisher: 'Northgate Markets Desk', headline: 'Insurer Tessaly Mutual prices weather claims with LINK data feeds', body: 'Tessaly Mutual will settle parametric weather claims on-chain using LINK data feeds.', at: 50, impact: [{ asset: 'link', pct: 1.3 }] },
+  { id: 'n-link-pool', publisher: 'Ledgerline', headline: 'LINK staking pool fills its 45M token cap in a day', body: 'A new LINK staking pool reached its 45M token cap within a day of opening.', at: 140, impact: [{ asset: 'link', pct: 1.7 }] },
+  { id: 'n-sui-kiteforge', publisher: 'The Hashrate', headline: 'SUI game launcher Kiteforge passes 300,000 wallets', body: 'Kiteforge, a game launcher on the SUI chain, passed 300,000 wallets after adding two titles.', at: 70, impact: [{ asset: 'sui', pct: 1.5 }] },
+  { id: 'n-doge-loopcast', publisher: 'Chain Courier', headline: 'Streaming site Loopcast adds DOGE tipping for creators', body: 'Loopcast added DOGE tipping for creators, paid out from an exchange wallet each day.', at: 80, impact: [{ asset: 'doge', pct: 1.8 }] },
+  { id: 'n-avax-corlund', publisher: 'Mempool Times', headline: 'Regional bank Corlund tests the AVAX chain for bond settlement', body: 'Corlund Bank settled a test bond issue on an AVAX chain, with tokens held in a custody wallet.', at: 100, impact: [{ asset: 'avax', pct: 1.5 }] },
+  { id: 'n-xrp-sablewire', publisher: 'Northgate Markets Desk', headline: 'Payment firm Sablewire routes 8% of payouts over XRP', body: 'Sablewire now routes 8% of its payouts over XRP, using exchange liquidity at both ends.', at: 90, impact: [{ asset: 'xrp', pct: 1.1 }] },
+  { id: 'n-ton-swaps', publisher: 'Ledgerline', headline: 'Wallet app Quayside Pay adds TON swaps', body: 'Quayside Pay added TON swaps inside its wallet, routed through two on-chain exchanges.', at: 120, impact: [{ asset: 'ton', pct: 1.2 }] },
   // Ambiguous mentions: the judge has to reject these.
   {
     id: 'n-options-expiry',
