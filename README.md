@@ -82,3 +82,7 @@ node scripts/capture.mjs            # writes docs/shots/*.png and docs/shots/wal
 | ![Asset](docs/shots/02-asset-news-markers.png) | ![Category](docs/shots/03-category.png) |
 | ![Console](docs/shots/04-console-fault-caught.png) | ![Threshold](docs/shots/05-threshold-0.40.png) |
 | ![API down](docs/shots/07-api-down-stale-if-error.png) | ![Retracted](docs/shots/09-retracted.png) |
+
+## Deploy
+
+The live demo is a static build served by Cloudflare. `pnpm build:static` then `npx wrangler deploy` publishes it; `wrangler.jsonc` holds the custom domain.
