@@ -1,0 +1,22 @@
+{
+  "name": "@pulse/worker",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsup",
+    "test": "vitest run",
+    "seed": "tsx src/cli/seed.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsup": "9.0.0",
+    "tsx": "4.23.16",
+    "vitest": "5.1.2"
+  }
+}

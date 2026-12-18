@@ -1,0 +1,20 @@
+{
+  "name": "estuary-pulse",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "seed": "pnpm --filter @pulse/worker seed",
+    "api": "pnpm --filter @pulse/api start",
+    "dev": "pnpm seed && pnpm --parallel --filter @pulse/api --filter @pulse/web dev",
+    "export:static": "pnpm --filter @pulse/api export:static",
+    "build:static": "pnpm export:static && pnpm --filter @pulse/web build:static",
+    "capture": "node scripts/capture.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "typescript": "~5.9.3"
+  }
+}

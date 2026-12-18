@@ -1,0 +1,26 @@
+{
+  "name": "@pulse/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "build:static": "tsc -p tsconfig.json && vite build --mode static",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@pulse/worker": "workspace:*",
+    "@tanstack/react-query": "5.108.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
