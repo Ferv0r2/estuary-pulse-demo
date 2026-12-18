@@ -1,6 +1,7 @@
 // Screenshots and a walkthrough video of the static build, opened straight from file://.
 // Usage: pnpm build:static && node scripts/capture.mjs [shots|video|all]
 import { chromium } from '@playwright/test';
+import { caption, titleCard } from './overlay.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -218,13 +219,23 @@ async function video() {
   };
 
   await page.goto('about:blank');
+  await page.goto(url + '#/');
+  await page.getByTestId('mover-sol').waitFor();
+  const cap = (html) => caption(page, html);
+  const hideCard = await titleCard(page, {
+    kicker: 'Demo walkthrough',
+    title: 'News next to prices',
+    sub: 'A crypto wallet home where every screen is published ahead of time, and LLM-written text ships only after code checks it.',
+    note: 'Fictional news, publishers and prices',
+  });
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 95, maxWidth: viewport.width * 2, maxHeight: viewport.height * 2 });
   const t0 = Date.now();
-  await page.goto(url + '#/');
   await page.mouse.move(mouse.x, mouse.y);
+  await pause(2300);
+  await hideCard();
 
-  // Home: shimmer, then the movers with the news behind each move.
-  await page.getByTestId('mover-sol').waitFor();
+  // Home: the movers with the news behind each move.
+  await cap('The home shows the coins that moved first, each next to <b>the news behind the move</b>.');
   await pause(1600);
   await moveTo(page.getByTestId('mover-sui'));
   await pause(900);
@@ -234,6 +245,7 @@ async function video() {
   // Asset: price chart with a pin where each story broke.
   await click(page.getByTestId('mover-sol'));
   await page.getByTestId('chart-card').waitFor();
+  await cap('A numbered <b>pin</b> marks when each story broke, with the price move in the hours after.');
   await pause(1300);
   for (const id of ['n-sol-basket', 'n-sol-halyard', 'n-sol-brightline']) {
     await moveTo(page.getByTestId(`marker-${id}`), { dx: -200 });
@@ -245,6 +257,7 @@ async function video() {
   // Issue: the quote is verified verbatim against the source; the translation passed the gate.
   await click(page.getByTestId('issue-link-sol-basket'));
   await page.getByTestId('issue').waitFor();
+  await cap('LLM-written text: the quote is checked <b>verbatim</b> against the source, and the translation passed a sentence gate.');
   await pause(1700);
   await click(page.getByRole('tab', { name: 'Español' }));
   await pause(1500);
@@ -252,6 +265,7 @@ async function video() {
   // Category: assets grouped by relation.
   await page.goto(url + '#/category/eth-scaling');
   await page.getByTestId('relation-grid').waitFor();
+  await cap('Categories group coins by how they relate: <b>same industry, competitor, supplier</b>.');
   await pause(1500);
   await moveTo(page.getByTestId('move-bars'), { dy: 30 });
   await pause(700);
@@ -261,6 +275,7 @@ async function video() {
   // Console: plant two faults and watch both checks catch them.
   await click(page.getByTestId('nav-console'));
   await page.getByTestId('stage-publish').waitFor();
+  await cap('Publishing console: plant two faults in the LLM draft, then run the pipeline.');
   await pause(1200);
   await click(page.getByTestId('fault-paraphraseQuote'));
   await pause(350);
@@ -268,18 +283,22 @@ async function video() {
   await pause(350);
   await click(page.getByTestId('run'));
   await page.getByTestId('finding').first().waitFor();
+  await cap('Both are <b>caught before publishing</b>: a paraphrased quote and an invented number.');
   await pause(1300);
   await moveTo(page.getByTestId('finding').first());
   await pause(1700);
 
   // Publish log: pointer swaps, a rejected stale retry, skipped identical publishes.
   await scrollTo('log-r3', 160);
+  await cap('Each screen is published in one transaction. A late retry of an older run is <b>rejected as stale</b>.');
   await pause(2200);
   await scrollTo('log-r5', 160);
+  await cap('Replaying a run writes nothing new: identical content is <b>skipped</b>.');
   await pause(1500);
 
   // Mention judge threshold: false positives fall to zero as it rises.
   await scrollTo('judge');
+  await cap('Coin-mention judge on 100 labeled headlines: raising the threshold takes <b>false positives to zero</b>.');
   await pause(700);
   await setSlider(page, 0.7, { steps: 30, delay: 70 });
   await pause(1500);
@@ -289,7 +308,9 @@ async function video() {
   await pause(600);
   await click(page.getByTestId('nav-home'));
   await page.getByTestId('stale-banner').waitFor();
+  await cap('With the API down, the home still opens from the <b>last good copy</b>, served stale-if-error.');
   await pause(2400);
+  await cap(null);
   await click(page.getByRole('button', { name: 'Bring API back' }));
   await pause(1400);
 
